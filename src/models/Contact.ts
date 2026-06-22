@@ -1,0 +1,16 @@
+import mongoose, { Schema } from "mongoose";
+
+const ContactSchema = new Schema(
+  {
+    name: String,
+    email: String,
+    subject: String,
+    message: String,
+  },
+  {
+    timestamps: true,
+  }
+);
+
+export default mongoose.models.Contact ||
+  mongoose.model("Contact", ContactSchema);
